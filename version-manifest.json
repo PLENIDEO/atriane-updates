@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "serial": 1,
+  "issued": "2026-12-18T16:02:53Z",
+  "versions": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-18T16:02:53Z",
+      "sums": "sha256:d02d6a080c6f8f85f7a6785b0305202283ca10d32feebd599fa6db59a7c0ea7f",
+      "postgresMajor": 19,
+      "security": false
+    }
+  ]
+}
