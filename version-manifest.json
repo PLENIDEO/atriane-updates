@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "serial": 2,
-  "issued": "2026-12-20T21:47:13Z",
+  "serial": 3,
+  "issued": "2026-12-21T17:07:32Z",
   "versions": [
     {
       "version": "0.9.0",
@@ -14,6 +14,13 @@
       "version": "0.10.0",
       "date": "2026-12-20T21:47:13Z",
       "sums": "sha256:4b1619d4c1df77c98a966c40b724d91812d208761552fddd0f6efa9da841f19c",
+      "postgresMajor": 19,
+      "security": false
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-21T17:07:32Z",
+      "sums": "sha256:8206ad65bb70fbabfee15a7db223a152c27f53b7099442375f1f4563d33d59f5",
       "postgresMajor": 19,
       "security": false
     }
