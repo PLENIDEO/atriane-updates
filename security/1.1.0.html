@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avis de sécurité : notifications encore visibles après la perte d&#x27;un rôle (ATRIANE)</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<p><a href="#en" lang="en">English</a></p>
+<h1>Avis de sécurité : notifications encore visibles après la perte d'un rôle</h1>
+<ul>
+<li><strong>Publié le :</strong> 28 décembre 2026</li>
+<li><strong>Gravité :</strong> faible, score CVSS 4.0 de 2,3 (<code>CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N</code>)</li>
+<li><strong>Versions touchées :</strong> de la 0.8.0 à la 1.0.0</li>
+<li><strong>Version corrigée :</strong> 1.1.0</li>
+<li><strong>Identifiant CVE :</strong> aucun</li>
+<li><strong>Découverte :</strong> par le projet lui-même</li>
+</ul>
+<h2>Le défaut</h2>
+<p>Une personne qui perdait le rôle de propriétaire ou le droit d'audit voyait encore les notifications du portail déjà reçues avec ce rôle, jusqu'à leur effacement (30 jours par défaut). Un e-mail de notification déjà en attente partait quand même. Il fallait un compte actif, qui avait eu ce rôle auparavant.</p>
+<h2>Ce qui restait visible</h2>
+<ul>
+<li>Le nom et l'heure d'une action critique du journal d'audit, par exemple « Restauration ».</li>
+<li>L'annonce d'une nouvelle version du portail.</li>
+</ul>
+<h2>Ce qui n'était pas visible</h2>
+<ul>
+<li>L'auteur de l'action, sa cible et le détail du journal d'audit.</li>
+<li>Les mots de passe et les autres secrets.</li>
+<li>Les notifications créées pour ce rôle après sa perte.</li>
+</ul>
+<p>Ce défaut ne permettait aucune action.</p>
+<h2>Que faire</h2>
+<p>Installez la version 1.1.0 :</p>
+<ul>
+<li><strong>Depuis la 0.11.0 ou la 1.0.0 :</strong> Administration, « Mise à jour ».</li>
+<li><strong>Depuis la 0.10.0 :</strong> suivez le guide de mise à jour, le clic seul ne suffit pas.</li>
+<li><strong>Avant la 0.10.0 :</strong> réinstallez le portail.</li>
+</ul>
+<p>Les anciennes notifications suivent aussitôt le rôle actuel de chaque personne. Il n'y a rien d'autre à faire.</p>
+<p><strong>En attendant,</strong> aucun réglage ne supprime le défaut. Vous pouvez en réduire la durée : <code>notifications.retentionDays: 7</code> dans <code>atriane.yaml</code>, puis recréez le conteneur du core. Les notifications de plus de 7 jours sont alors effacées pour tout le monde.</p>
+<hr>
+<div id="en" lang="en">
+<h1>Security advisory: notifications still visible after the loss of a role</h1>
+<ul>
+<li><strong>Published on:</strong> 28 December 2026</li>
+<li><strong>Severity:</strong> low, CVSS 4.0 score of 2.3 (<code>CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N</code>)</li>
+<li><strong>Affected versions:</strong> from 0.8.0 to 1.0.0</li>
+<li><strong>Fixed version:</strong> 1.1.0</li>
+<li><strong>CVE identifier:</strong> none</li>
+<li><strong>Found by:</strong> the project itself</li>
+</ul>
+<h2>The flaw</h2>
+<p>A person who lost the owner role or the audit right still saw the notifications of the portal already received with that role, until they were deleted (after 30 days by default). A notification email already waiting was still sent. It took an active account that had held this role before.</p>
+<h2>What stayed visible</h2>
+<ul>
+<li>The name and time of a critical action of the audit log, for example "Restore".</li>
+<li>The announcement of a new version of the portal.</li>
+</ul>
+<h2>What was not visible</h2>
+<ul>
+<li>Who did the action, its target, and the details of the audit log.</li>
+<li>Passwords and other secrets.</li>
+<li>Notifications created for this role after its loss.</li>
+</ul>
+<p>This flaw did not allow any action.</p>
+<h2>What to do</h2>
+<p>Install version 1.1.0:</p>
+<ul>
+<li><strong>From 0.11.0 or 1.0.0:</strong> Administration, "Update".</li>
+<li><strong>From 0.10.0:</strong> follow the upgrade guide, one click is not enough.</li>
+<li><strong>Before 0.10.0:</strong> reinstall the portal.</li>
+</ul>
+<p>The old notifications then follow the current role of each person at once. There is nothing else to do.</p>
+<p><strong>Until then,</strong> no setting removes the flaw. You can shorten how long it lasts: <code>notifications.retentionDays: 7</code> in <code>atriane.yaml</code>, then recreate the container of the core. Notifications older than 7 days are then deleted for everyone.</p>
+</div>
+</body>
+</html>

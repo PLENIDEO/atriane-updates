@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.1.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.1.0</h1>
+<p>Une page d'accueil à personnaliser, une administration plus claire, et des notifications qui suivent le rôle de chacun.</p>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Notifications, faille de gravité faible corrigée</strong> (versions 0.8.0 à 1.0.0) : une personne qui perd le rôle de propriétaire ou le droit d'audit ne voit plus les notifications reçues pour ce rôle. Avant, elle les gardait jusqu'à leur effacement, 30 jours par défaut, et un e-mail en attente partait quand même. Elles donnaient le nom d'une action critique ou annonçaient une nouvelle version, jamais le détail du journal d'audit. Voir l'<a href="https://updates.plenideo.com/security/1.1.0.html">avis de sécurité</a>.</li>
+<li><strong>Descriptions écrites par l'éditeur d'un module :</strong> dans une phrase du portail, elles sont entre guillemets. Les caractères invisibles qui inversent le sens de lecture en sont retirés. On ne peut plus les confondre avec un message du portail.</li>
+<li><strong>Documentation d'un module :</strong> elle s'affiche dans un cadre isolé, qui n'exécute aucun script. Seules les personnes qui ont accès au module la voient.</li>
+<li><strong>Versions :</strong> les bibliothèques du portail, Caddy et PostgreSQL gardent les versions de la 1.0.0.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Nouveautés</h2>
+<ul>
+<li><strong>Page d'accueil :</strong> les dernières nouvelles de chaque module, et l'état du portail pour les administrateurs. Chacun peut ajouter, retirer, déplacer et agrandir ses blocs.</li>
+<li><strong>Documentation des modules :</strong> un module peut fournir son guide, affiché dans la page Documentation.</li>
+<li><strong>Lien direct :</strong> un lien vers une page du portail mène à cette page après la connexion.</li>
+<li><strong>Connexion :</strong> le code de vérification part dès le sixième chiffre.</li>
+<li><strong>Recherche (Ctrl K) :</strong> elle trouve aussi les pages d'administration et les guides.</li>
+</ul>
+<h2>Administration plus claire</h2>
+<ul>
+<li><strong>Accès aux modules :</strong> tous les modules installés sont listés pour un compte ou un groupe. On peut donc donner un premier rôle, ou refuser l'accès.</li>
+<li><strong>Onglets :</strong> ils sont rangés par groupe, et « Incident » est à part. « Fermer toutes les sessions » se trouve maintenant dans « Incident ».</li>
+<li><strong>Fiche d'un module :</strong> elle présente le module, puis ses permissions, écrites en clair.</li>
+<li><strong>Mise à jour :</strong> une seule carte réunit ce que le bouton installe, l'avis de sécurité en premier. Quand une version donne un lien vers ses nouveautés, il est cliquable.</li>
+<li><strong>Incident et Confiance des modules :</strong> moins de cadres, et des informations mieux séparées. Les actions ne changent pas.</li>
+<li><strong>Journal d'audit et revue des droits :</strong> changements écrits en clair, détail en quatre groupes, filtres plus simples.</li>
+<li><strong>Tableaux :</strong> les informations utiles restent visibles sur un écran de 1280 pixels.</li>
+</ul>
+<h2>Corrections</h2>
+<ul>
+<li>« Tout fonctionne » : ce message s'affiche seulement si vous pouvez voir l'état du système et si tout a été vérifié.</li>
+<li>Un module désactivé ne peut plus remplir la cloche et cacher les autres notifications.</li>
+<li>Quitter un module pendant son chargement ne vous y ramène plus.</li>
+<li>Le formulaire ouvert par un module se ferme quand vous passez à un autre module.</li>
+<li>À la première connexion, une panne du portail ne lance plus de demandes en boucle : un bouton « Réessayer » apparaît.</li>
+<li>Après une connexion par le compte de l'organisation, « Revenir à la connexion » mène au bon écran.</li>
+<li>Au clavier, la touche Tab ne saute plus la liste des clés retirées, dans « Confiance des modules ».</li>
+</ul>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li>Le modèle contient deux pages de documentation à remplir, et le choix passe de 4 à 20 icônes.</li>
+<li>Un module qui contient sa documentation ne s'installe pas sur un portail 1.0.0. Ce portail montre une icône par défaut à la place des nouvelles.</li>
+<li>Reconstruisez vos modules avec le nouveau kit pour avoir le nouvel aspect et garder la position au clavier après une fenêtre du portail.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Depuis la 1.0.0 : Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. PostgreSQL reste en version 19. La base change un peu de structure, automatiquement.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>L'API des modules reste en bêta (1.0.0-beta.1) jusqu'aux premiers modules métiers.</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'audit de sécurité interne, l'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>

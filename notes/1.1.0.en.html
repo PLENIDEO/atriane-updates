@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.1.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.1.0</h1>
+<p>A home page you can customise, a clearer administration, and notifications that follow each person's role.</p>
+<h2>Security</h2>
+<ul>
+<li><strong>Notifications, low severity flaw fixed</strong> (versions 0.8.0 to 1.0.0): a person who loses the owner role or the audit right no longer sees the notifications received for that role. Before, they kept them until they were deleted, after 30 days by default, and an email already waiting was still sent. They gave the name of a critical action or announced a new version, never the details of the audit log. See the <a href="https://updates.plenideo.com/security/1.1.0.html">security advisory</a>.</li>
+<li><strong>Descriptions written by the publisher of a module:</strong> inside a sentence of the portal, they are in quotation marks. The invisible characters that reverse the reading direction are removed from them. They can no longer be mistaken for a message from the portal.</li>
+<li><strong>Documentation of a module:</strong> it is shown in an isolated frame that runs no script. Only people who have access to the module see it.</li>
+<li><strong>Versions:</strong> the libraries of the portal, Caddy and PostgreSQL keep the versions of 1.0.0.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>New</h2>
+<ul>
+<li><strong>Home page:</strong> the latest news from each module, and the state of the portal for administrators. Everyone can add, remove, move and enlarge their blocks.</li>
+<li><strong>Module documentation:</strong> a module can bring its own guide, shown on the Documentation page.</li>
+<li><strong>Direct link:</strong> a link to a page of the portal leads to that page after sign-in.</li>
+<li><strong>Sign-in:</strong> the verification code is sent as soon as you enter the sixth digit.</li>
+<li><strong>Search (Ctrl K):</strong> it also finds the administration pages and the guides.</li>
+</ul>
+<h2>Clearer administration</h2>
+<ul>
+<li><strong>Access to modules:</strong> every installed module is listed for an account or a group. You can now give a first role, or refuse access.</li>
+<li><strong>Tabs:</strong> they are arranged in groups, with "Incident" apart. "End every session" is now in "Incident".</li>
+<li><strong>Page of a module:</strong> it presents the module, then its permissions, written in words.</li>
+<li><strong>Update:</strong> a single card holds what the button installs, with the security notice first. When a version gives a link to what's new, you can click it.</li>
+<li><strong>Incident and Module trust:</strong> fewer frames, and information set apart more clearly. The actions do not change.</li>
+<li><strong>Audit log and access review:</strong> changes written in plain words, details in four groups, simpler filters.</li>
+<li><strong>Tables:</strong> the useful information stays visible on a 1280-pixel screen.</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>"All systems working": this message only shows if you can see the system status and everything has been checked.</li>
+<li>A disabled module can no longer fill the bell and hide the other notifications.</li>
+<li>Leaving a module while it loads no longer takes you back to it.</li>
+<li>The form opened by a module closes when you go to another module.</li>
+<li>At first sign-in, a failure of the portal no longer starts requests in a loop: a "Try again" button appears.</li>
+<li>After signing in with your organisation's account, "Back to sign-in" leads to the right screen.</li>
+<li>With the keyboard, the Tab key no longer skips the list of removed keys, in "Module trust".</li>
+</ul>
+<h2>For module authors</h2>
+<ul>
+<li>The template contains two documentation pages to fill in, and the choice goes from 4 to 20 icons.</li>
+<li>A module that contains its documentation cannot be installed on a 1.0.0 portal, which shows a default icon for the new ones.</li>
+<li>Rebuild your modules with the new kit to get the new look and to keep the keyboard position after a window of the portal.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>From 1.0.0: Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. PostgreSQL stays at version 19. The structure of the database changes slightly, automatically.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>The module API stays in beta (1.0.0-beta.1) until the first business modules.</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The internal security audit, the screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
