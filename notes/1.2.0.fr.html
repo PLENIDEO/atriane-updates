@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.2.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.2.0</h1>
+<p>Les écrans d'un module en onglets, des fichiers CSV à enregistrer depuis un module, et des noms de modules sans piège.</p>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Aucune faille corrigée :</strong> cette version n'est pas une mise à jour de sécurité. Le contrôle des noms de modules, décrit plus bas, est une protection de plus.</li>
+<li><strong>Versions :</strong> quatre bibliothèques Go sont mises à jour, <code>x/crypto</code> 0.61, <code>x/text</code> 0.45, <code>x/sys</code> 0.51 et <code>x/term</code> 0.49, cette dernière dans l'image de Caddy seulement. Go 1.27.5, Caddy 2.11.9 et PostgreSQL 19.0 ne changent pas.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Nouveautés</h2>
+<ul>
+<li><strong>Onglets des modules :</strong> quand un module a plusieurs écrans, le portail les affiche en onglets au-dessus de lui. Un module d'un seul écran ne change pas.</li>
+<li><strong>Fichier CSV :</strong> un module peut proposer un tableau à enregistrer. Le portail fabrique le fichier et ouvre une fenêtre avec le nom du module, le fichier, le nombre de lignes et la taille. Rien n'est enregistré sans un clic sur « Enregistrer ». <strong>Aucun module ne propose encore d'export CSV.</strong></li>
+</ul>
+<h2>Administration</h2>
+<ul>
+<li><strong>Onglets :</strong> ils sont dans une barre en haut de la page, la même qu'au-dessus d'un module. Les noms de groupes « Accès » et « Exploitation » ne s'affichent plus, mais un lecteur d'écran les dit toujours. « Incident » reste à part, derrière un trait.</li>
+</ul>
+<h2>Noms des modules</h2>
+<ul>
+<li><strong>À l'affichage :</strong> le portail retire du nom d'un module ou d'un éditeur les caractères invisibles qui inversent le sens de lecture ou rendent deux noms identiques à l'œil. Deux restent permis, car certaines écritures en ont besoin : en cas de doute, comparez l'identifiant du module. Il fait de même pour les titres d'écran et de confirmation envoyés par un module.</li>
+<li><strong>À l'import :</strong> un paquet dont le nom du module ou de l'éditeur contient un tel caractère est refusé, et le portail dit pourquoi. Un module déjà installé avec un tel nom continue de marcher. S'il est désinstallé, il faut un nouveau paquet de son éditeur pour le réinstaller.</li>
+<li><strong>Journal d'audit :</strong> ce qui est enregistré ne change pas.</li>
+</ul>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li><strong>Onglets :</strong> ils apparaissent à partir de deux entrées dans <code>ui.navigation</code>. Votre module doit afficher l'écran demandé par <code>atriane.onNavigate</code>, sinon l'onglet change et l'écran reste le même. Ne dessinez pas ces onglets dans votre page.</li>
+<li><strong>Fichier CSV :</strong> <code>atriane.offerFile</code> propose un tableau. Cachez le bouton quand <code>atriane.canOfferFile</code> répond non, par exemple sur un portail plus ancien. Limites : 100 colonnes, 20 000 lignes, 500 000 cellules, 4 Mio.</li>
+<li><strong>Personnes, dans le SDK Go :</strong> <code>User</code> lit une personne et <code>SearchUsers</code> en cherche. Le module ne voit que les personnes qui ont accès à lui, et son manifeste doit déclarer <code>core:users:read</code> ou <code>core:users:search</code>.</li>
+<li><strong>Page de développement :</strong> <code>atriane-module dev</code> montre les mêmes onglets et la même fenêtre de fichier que le portail, et connaît quelques personnes fictives. Le cadre du module garde sa hauteur quand le journal s'allonge.</li>
+<li><strong>Noms :</strong> <code>validate</code> et <code>sign</code> refusent un caractère invisible dans le nom du module ou de l'éditeur. Le message donne le champ et le caractère à corriger.</li>
+<li>Les modules déjà construits marchent sans changement. Si l'un d'eux déclare plusieurs écrans et dessine déjà ses onglets, les deux barres s'affichent : retirez la vôtre. Reconstruisez vos modules avec le nouveau kit pour proposer un fichier CSV ou utiliser les nouvelles fonctions du SDK Go.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Depuis la 1.1.0 : Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. PostgreSQL reste en version 19 et la structure de la base ne change pas.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>Un onglet s'affiche même si vous n'avez pas le droit de lire cet écran. C'est alors le module qui refuse l'accès.</li>
+<li>L'API des modules reste en bêta (1.0.0-beta.1) jusqu'aux premiers modules métiers.</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'audit de sécurité interne, l'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>

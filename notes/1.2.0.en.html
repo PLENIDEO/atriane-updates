@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.2.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.2.0</h1>
+<p>The screens of a module as tabs, CSV files to save from a module, and module names without traps.</p>
+<h2>Security</h2>
+<ul>
+<li><strong>No flaw fixed:</strong> this version is not a security update. The check on module names, described below, is one more protection.</li>
+<li><strong>Versions:</strong> four Go libraries are updated, <code>x/crypto</code> 0.61, <code>x/text</code> 0.45, <code>x/sys</code> 0.51 and <code>x/term</code> 0.49, the last one in the Caddy image only. Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>New</h2>
+<ul>
+<li><strong>Module tabs:</strong> when a module has several screens, the portal shows them as tabs above it. A module with a single screen does not change.</li>
+<li><strong>CSV file:</strong> a module can offer a table to save. The portal makes the file and opens a window with the name of the module, the file, the number of rows and the size. Nothing is saved without a click on "Save". <strong>No module offers a CSV export yet.</strong></li>
+</ul>
+<h2>Administration</h2>
+<ul>
+<li><strong>Tabs:</strong> they are in a bar at the top of the page, the same as above a module. The group names "Access" and "Operations" are no longer shown, but a screen reader still says them. "Incident" stays apart, behind a line.</li>
+</ul>
+<h2>Module names</h2>
+<ul>
+<li><strong>On screen:</strong> the portal removes from the name of a module or a publisher the invisible characters that reverse the reading direction or make two names look the same. Two are still allowed, because some scripts need them: if in doubt, compare the identifier of the module. It does the same for the screen and confirmation titles sent by a module.</li>
+<li><strong>At import:</strong> a package is refused when the name of the module or of the publisher contains such a character, and the portal says why. A module already installed with such a name keeps working. Once uninstalled, it needs a new package from its publisher to be installed again.</li>
+<li><strong>Audit log:</strong> what is recorded does not change.</li>
+</ul>
+<h2>For module authors</h2>
+<ul>
+<li><strong>Tabs:</strong> they appear from two entries in <code>ui.navigation</code>. Your module must show the screen requested through <code>atriane.onNavigate</code>, otherwise the tab changes and the screen stays the same. Do not draw these tabs in your page.</li>
+<li><strong>CSV file:</strong> <code>atriane.offerFile</code> offers a table. Hide the button when <code>atriane.canOfferFile</code> answers no, for example on an older portal. Limits: 100 columns, 20,000 rows, 500,000 cells, 4 MiB.</li>
+<li><strong>People, in the Go SDK:</strong> <code>User</code> reads a person and <code>SearchUsers</code> searches for people. The module only sees the people who have access to it, and its manifest must declare <code>core:users:read</code> or <code>core:users:search</code>.</li>
+<li><strong>Development page:</strong> <code>atriane-module dev</code> shows the same tabs and the same file window as the portal, and knows a few fictitious people. The frame of the module keeps its height when the journal grows.</li>
+<li><strong>Names:</strong> <code>validate</code> and <code>sign</code> refuse an invisible character in the name of the module or of the publisher. The message gives the field and the character to correct.</li>
+<li>Modules already built work without any change. If one of them declares several screens and already draws its own tabs, both bars are shown: remove yours. Rebuild your modules with the new kit to offer a CSV file or to use the new functions of the Go SDK.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>From 1.1.0: Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. PostgreSQL stays at version 19 and the structure of the database does not change.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>A tab is shown even if you do not have the right to read that screen. The module then refuses access itself.</li>
+<li>The module API stays in beta (1.0.0-beta.1) until the first business modules.</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The internal security audit, the screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
