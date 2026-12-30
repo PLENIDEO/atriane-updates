@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.0</h1>
+<p>Un portail plus régulier : les mêmes marges partout, de nouvelles icônes et des niveaux de gravité plus faciles à distinguer.</p>
+<h2>Ce que vous verrez</h2>
+<ul>
+<li><strong>Icônes :</strong> elles viennent toutes du même jeu, Tabler, avec le même trait. Elles sont plus grandes sur les tuiles de l'accueil, et une icône apparaît au-dessus des listes vides de l'administration.</li>
+<li><strong>Marges et bordures :</strong> titres, cartes, champs et tableaux sont placés de la même façon sur toutes les pages. Les listes de l'administration commencent un peu plus bas qu'avant.</li>
+<li><strong>Gravité :</strong> « Élevée » (orange) et « Moyenne » (jaune doré) sont plus vives et se distinguent mieux, surtout en thème sombre. Le bleu de « Faible » est plus discret.</li>
+<li><strong>Boutons :</strong> ils réagissent quand on passe dessus et quand on appuie.</li>
+<li><strong>Liste des utilisateurs :</strong> sur un écran de 1280 pixels, en affichage confortable, elle ne défile plus sur le côté.</li>
+<li><strong>Onglets d'un module :</strong> l'icône à gauche des onglets est centrée dans sa case.</li>
+</ul>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Pas une mise à jour de sécurité :</strong> aucune faille connue ne touchait le portail tel qu'il est livré.</li>
+<li><strong>OpenTelemetry :</strong> l'image de Caddy, le serveur web du portail, contient des modules qui envoient des mesures vers un outil de supervision. Trois défauts de gravité moyenne y ont été publiés : GHSA-g3pw-h497-xqr9, GHSA-fjhj-hvgg-j937 et GHSA-49pp-h3pg-v763. Le portail ne démarre pas ces modules, donc il n'était pas exposé. Ils sont quand même mis à jour. Un outil qui analyse les images peut signaler ces défauts sur la 1.2.0 : c'est normal.</li>
+<li><strong>Journaux :</strong> quand le portail ne répondait pas, Caddy pouvait écrire dans son journal le texte tapé dans une recherche, ou le code de retour d'une connexion par le fournisseur d'identité (OIDC). Ce n'est plus le cas. Seuls les administrateurs du serveur pouvaient lire ce journal.</li>
+<li><strong>Versions :</strong> Go 1.27.5, Caddy 2.11.9 et PostgreSQL 19.0 ne changent pas.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li><strong>Modules déjà construits :</strong> ils marchent sans changement et gardent leur aspect. À côté du portail, leurs couleurs et leurs icônes peuvent donc sembler un peu différentes. Reconstruisez-les avec le nouveau kit pour suivre le nouveau style.</li>
+<li><strong>Style :</strong> 27 jetons sont ajoutés, aucun n'est retiré ni renommé. Quinze servent aux niveaux de gravité (<code>severity.&lt;niveau&gt;.fill</code>, <code>.on</code> et <code>.stroke</code>), les autres aux marges, aux icônes et à l'interligne des titres. Un fond de gravité s'emploie toujours avec son texte.</li>
+<li><strong>SDK Go :</strong> quand le portail ne répond pas, l'erreur donne la cause, mais plus l'adresse de l'appel, qui pouvait contenir le texte cherché. Vous pouvez l'écrire dans un journal.</li>
+<li><strong>Page de développement :</strong> <code>atriane-module dev</code> a maintenant les mêmes limites que le portail, 1 Mio par demande et 4 Mio par réponse. Au-delà, il refuse avec un message clair. Avant, il coupait les réponses à 256 Kio sans le dire.</li>
+<li><strong>Construction :</strong> le guide « Créer un module » ne dit plus que deux constructions des mêmes fichiers donnent toujours le même paquet. C'était faux.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Depuis la 1.2.0 : Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. PostgreSQL reste en version 19 et la structure de la base ne change pas.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>Un onglet s'affiche même si vous n'avez pas le droit de lire cet écran. C'est alors le module qui refuse l'accès.</li>
+<li>L'API des modules reste en bêta (1.0.0-beta.1).</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'audit de sécurité interne, l'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>

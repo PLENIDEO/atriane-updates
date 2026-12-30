@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.0</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.0</h1>
+<p>A more even portal: the same margins everywhere, new icons, and severity levels that are easier to tell apart.</p>
+<h2>What you will see</h2>
+<ul>
+<li><strong>Icons:</strong> they all come from the same set, Tabler, with the same line. They are larger on the tiles of the home page, and an icon appears above the empty lists of the administration.</li>
+<li><strong>Margins and borders:</strong> titles, cards, fields and tables are placed the same way on every page. The lists of the administration start a little lower than before.</li>
+<li><strong>Severity:</strong> "High" (orange) and "Medium" (golden yellow) are brighter and easier to tell apart, especially in the dark theme. The blue of "Low" is quieter.</li>
+<li><strong>Buttons:</strong> they react when you point at them and when you press them.</li>
+<li><strong>List of users:</strong> on a 1280-pixel screen, in comfortable density, it no longer scrolls sideways.</li>
+<li><strong>Tabs of a module:</strong> the icon to the left of the tabs is centred in its space.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li><strong>Not a security update:</strong> no known flaw affected the portal as it is shipped.</li>
+<li><strong>OpenTelemetry:</strong> the image of Caddy, the web server of the portal, contains modules that send measurements to a monitoring tool. Three flaws of medium severity were published in them: GHSA-g3pw-h497-xqr9, GHSA-fjhj-hvgg-j937 and GHSA-49pp-h3pg-v763. The portal does not start these modules, so it was not exposed. They are updated all the same. A tool that scans images may report these flaws on 1.2.0: this is expected.</li>
+<li><strong>Logs:</strong> when the portal did not answer, Caddy could write in its log the text typed in a search, or the return code of a sign-in through the identity provider (OIDC). It no longer does. Only the administrators of the server could read that log.</li>
+<li><strong>Versions:</strong> Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>For module authors</h2>
+<ul>
+<li><strong>Modules already built:</strong> they work without any change and keep their look. Next to the portal, their colours and icons may therefore seem slightly different. Rebuild them with the new kit to follow the new style.</li>
+<li><strong>Style:</strong> 27 tokens are added, none is removed or renamed. Fifteen are for the severity levels (<code>severity.&lt;level&gt;.fill</code>, <code>.on</code> and <code>.stroke</code>), the others for margins, icons and the line height of titles. A severity background always goes with its text.</li>
+<li><strong>Go SDK:</strong> when the portal does not answer, the error gives the cause, but no longer the address of the call, which could contain the text searched for. You can write it in a log.</li>
+<li><strong>Development page:</strong> <code>atriane-module dev</code> now has the same limits as the portal, 1 MiB per request and 4 MiB per answer. Beyond them, it refuses with a clear message. Before, it cut answers at 256 KiB without saying so.</li>
+<li><strong>Build:</strong> the guide "Create a module" no longer says that two builds of the same files always give the same package. It was wrong.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>From 1.2.0: Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. PostgreSQL stays at version 19 and the structure of the database does not change.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>A tab is shown even if you do not have the right to read that screen. The module then refuses access itself.</li>
+<li>The module API stays in beta (1.0.0-beta.1).</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The internal security audit, the screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
