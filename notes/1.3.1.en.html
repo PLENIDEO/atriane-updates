@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.1</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.1</h1>
+<p>Sharper icons and a new drawing of the name ATRIANE. This version changes only the look.</p>
+<h2>What you will see</h2>
+<ul>
+<li><strong>Icons:</strong> they are a little larger and their line is thicker. They were blurred on a screen shown at 100%, without scaling.</li>
+<li><strong>The name ATRIANE:</strong> it is now drawn with the same lines as the logo. You will see it on the sign-in page, at the top of the menu and in "About".</li>
+<li><strong>Menu:</strong> to make room for the icons, the texts move by 2 pixels. A very long module name may be cut a little earlier.</li>
+</ul>
+<h2>Your modules</h2>
+<p>A module already installed works without any change. It keeps its current icons until its next version.</p>
+<h2>Security</h2>
+<ul>
+<li><strong>Not a security update:</strong> no flaw is fixed.</li>
+<li><strong>Versions:</strong> Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>For module authors</h2>
+<ul>
+<li><strong>New icons:</strong> rebuild your module with the 1.3.1 kit to get them.</li>
+<li><strong>Style:</strong> two tokens are added, <code>size.choice</code> (checkboxes and radio buttons) and <code>size.logo-name</code>. None is removed or renamed.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>From 1.3.0: Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. The structure of the database does not change.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<p>They are those of 1.3.0:</p>
+<ul>
+<li>A tab is shown even if you do not have the right to read that screen. The module then refuses access itself.</li>
+<li>The module API stays in beta (1.0.0-beta.1).</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The internal security audit, the screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
