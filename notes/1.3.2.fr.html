@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.2</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.2</h1>
+<p>Cette version corrige des failles de sécurité. Installez-la dès que possible. Elle répare aussi la restauration sur un serveur neuf et améliore trois détails de l'interface.</p>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Mise à jour de sécurité :</strong> un module malveillant, une fois installé, pouvait prendre le contrôle de la base du portail lors d'une restauration ou d'un changement de version majeure de PostgreSQL. La gravité est élevée. Lisez l'<a href="https://updates.plenideo.com/security/1.3.2.html">avis de sécurité</a>.</li>
+<li><strong>Restauration :</strong> les données de chaque module sont maintenant rechargées avec les seuls droits de ce module.</li>
+<li><strong>Modules :</strong> un module dont l'image se fait passer pour un service du portail est refusé.</li>
+<li><strong>Publication :</strong> chaque fichier d'une version est comparé à sa source avant la signature.</li>
+<li><strong>Versions :</strong> Go 1.27.5, Caddy 2.11.9 et PostgreSQL 19.0 ne changent pas.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Sauvegarde et restauration</h2>
+<ul>
+<li><strong>Serveur neuf :</strong> la base se restaure maintenant sur un serveur neuf, même si des modules étaient installés. Avant, la restauration s'arrêtait. Réinstallez ensuite chaque module depuis son paquet, à la même version : il retrouve ses données et ses secrets.</li>
+<li><strong>Vos sauvegardes actuelles</strong> restent valables.</li>
+<li><strong>Montée majeure de PostgreSQL :</strong> après cette montée, le portail peut de nouveau suspendre ou supprimer un module.</li>
+</ul>
+<h2>Ce que vous verrez</h2>
+<ul>
+<li><strong>Nom ATRIANE :</strong> il est aussi net que le texte voisin. Son dessin ne change pas.</li>
+<li><strong>Onglets d'un module et de l'administration :</strong> l'onglet ouvert a un fond violet léger, en plus de son trait.</li>
+<li><strong>Accueil :</strong> « Pour bien démarrer » n'a plus de vide en bas.</li>
+</ul>
+<h2>Vos modules</h2>
+<p>Un module déjà installé marche sans changement, sauf si son image porte une étiquette réservée au portail. Le portail refuse alors de recréer son conteneur : demandez une nouvelle version à son éditeur.</p>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li><strong>Étiquettes :</strong> dans votre <code>Dockerfile</code>, une étiquette <code>com.docker.*</code> ou <code>io.atriane.*</code> est refusée.</li>
+<li><strong>Style :</strong> un jeton est ajouté, <code>color.accent.tint</code>. Aucun n'est retiré ni renommé.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. La structure de la base ne change pas.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>L'audit de sécurité interne est fait. Ses constats élevés sont corrigés ici ; ceux de gravité moyenne ou faible restent à traiter.</li>
+<li>Un onglet s'affiche même si vous n'avez pas le droit de lire cet écran. C'est alors le module qui refuse l'accès.</li>
+<li>L'API des modules reste en bêta (1.0.0-beta.1).</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>

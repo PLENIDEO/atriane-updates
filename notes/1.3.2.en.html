@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.2</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.2</h1>
+<p>This version fixes security flaws. Install it as soon as possible. It also repairs the restore on a new server and improves three details of the interface.</p>
+<h2>Security</h2>
+<ul>
+<li><strong>Security update:</strong> a malicious module, once installed, could take control of the database of the portal during a restore or a major version change of PostgreSQL. The severity is high. Read the <a href="https://updates.plenideo.com/security/1.3.2.html">security advisory</a>.</li>
+<li><strong>Restore:</strong> the data of each module is now loaded with the rights of that module only.</li>
+<li><strong>Modules:</strong> a module whose image poses as a service of the portal is refused.</li>
+<li><strong>Publication:</strong> each file of a version is compared with its source before the signature.</li>
+<li><strong>Versions:</strong> Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Backup and restore</h2>
+<ul>
+<li><strong>New server:</strong> the database can now be restored on a new server, even if modules were installed. Before, the restore stopped. Then install each module again from its package, at the same version: it finds its data and its secrets.</li>
+<li><strong>Your current backups</strong> remain valid.</li>
+<li><strong>Major upgrade of PostgreSQL:</strong> after it, the portal can again suspend or remove a module.</li>
+</ul>
+<h2>What you will see</h2>
+<ul>
+<li><strong>The name ATRIANE:</strong> it is as sharp as the text beside it. Its drawing does not change.</li>
+<li><strong>Tabs of a module and of the administration:</strong> the open tab has a light violet background, in addition to its line.</li>
+<li><strong>Home page:</strong> "Getting started" no longer has an empty space at the bottom.</li>
+</ul>
+<h2>Your modules</h2>
+<p>A module already installed works without any change, unless its image carries a label reserved for the portal. The portal then refuses to create its container again: ask its publisher for a new version.</p>
+<h2>For module authors</h2>
+<ul>
+<li><strong>Labels:</strong> in your <code>Dockerfile</code>, a <code>com.docker.*</code> or <code>io.atriane.*</code> label is refused.</li>
+<li><strong>Style:</strong> one token is added, <code>color.accent.tint</code>. None is removed or renamed.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. The structure of the database does not change.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>The internal security audit is done. Its high findings are fixed here; those of medium or low severity are still to be handled.</li>
+<li>A tab is shown even if you do not have the right to read that screen. The module then refuses access itself.</li>
+<li>The module API stays in beta (1.0.0-beta.1).</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
