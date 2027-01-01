@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.3</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.3</h1>
+<p>Cette version corrige les défauts de gravité moyenne les plus importants de l'audit de sécurité interne. Installez-la dès que possible. <strong>Trois changements demandent votre attention :</strong> les jetons d'API après une restauration, les connexions sortantes des modules, et les fichiers CSV de l'Inventaire.</p>
+<h2>À savoir avant d'installer</h2>
+<ul>
+<li><strong>Après une restauration, les jetons d'API sont à recréer.</strong> Toutes les sessions sont fermées et tous les jetons d'API sont révoqués. Les scripts qui utilisent un jeton s'arrêtent jusqu'à ce que vous en créiez un nouveau. Il en va de même après <code>atriane upgrade -restore-copy</code>. Une mise à jour normale ne touche ni aux sessions ni aux jetons.</li>
+<li><strong>Un module a 32 connexions sortantes au plus en même temps.</strong> Au-delà, la connexion est refusée avec le code 503, et la passerelle de sortie l'écrit dans ses journaux.</li>
+<li><strong>Si vous utilisez l'Inventaire :</strong> installez le portail 1.3.3, puis l'Inventaire 1.0 dès qu'il est disponible. <strong>Entre les deux, ne réimportez aucun fichier CSV :</strong> l'Inventaire 0.1.1 proposerait d'ajouter des apostrophes dans vos fiches.</li>
+</ul>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Mise à jour de sécurité :</strong> la gravité est moyenne. Lisez l'<a href="https://updates.plenideo.com/security/1.3.3.html">avis de sécurité</a>.</li>
+<li><strong>Rôle propriétaire :</strong> seul un propriétaire peut faire un autre propriétaire, dans tous les cas.</li>
+<li><strong>Journal d'audit :</strong> une action déjà faite est inscrite même si la personne coupe sa connexion.</li>
+<li><strong>Passerelle de sortie :</strong> un module ne peut plus prendre toute la mémoire ni toutes les connexions.</li>
+<li><strong>Fichiers CSV :</strong> la protection contre les formules vaut aussi pour un tableur qui sépare les colonnes par des points-virgules ou des tabulations.</li>
+<li><strong>Versions :</strong> Go 1.27.5, Caddy 2.11.9 et PostgreSQL 19.0 ne changent pas.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Sauvegarde, restauration et mise à jour</h2>
+<ul>
+<li><strong>Accès à revoir après une restauration :</strong> la commande affiche une ligne <code>REVIEW</code> pour chaque compte, rôle, mot de passe ou clé qui diffère de la base remplacée. Elle ne les change pas : c'est à vous de les revoir. Sur un serveur reconstruit, elle ne peut rien comparer et vous demande de tout revoir.</li>
+<li><strong>Table verrouillée :</strong> une sauvegarde attend 60 secondes au plus, puis s'arrête en nommant la table et le module qui la tient.</li>
+<li><strong>Module qui se reconnecte sans cesse :</strong> il ne fait plus échouer une mise à jour ou une restauration.</li>
+<li><strong>Dossier <code>backups/</code> :</strong> il ne contient plus jamais la base en clair, même pendant une sauvegarde.</li>
+<li><strong>Vos sauvegardes actuelles</strong> restent valables.</li>
+</ul>
+<h2>Ce que vous verrez</h2>
+<ul>
+<li><strong>Second propriétaire, ou auditeur :</strong> la personne se connecte une première fois, puis vous lui donnez le rôle. L'écran l'explique.</li>
+<li><strong>Bouton Précédent, dans un module :</strong> un seul clic suffit pour revenir à l'écran d'avant.</li>
+<li><strong>Panneau d'une fiche, dans un module :</strong> « Pleine page » et la croix ressemblent à des boutons. La touche Échap ferme d'abord le menu ouvert, puis la fiche.</li>
+<li><strong>Fichier CSV ouvert dans un tableur :</strong> dans une note de plusieurs lignes, <code>- disque changé</code> s'affiche <code>'- disque changé</code>. L'apostrophe évite que le tableur y voie une formule.</li>
+</ul>
+<p>Le bouton Précédent et le panneau sont corrigés dans un module quand son éditeur le reconstruit avec le kit 1.3.3.</p>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li><strong>Connexions sortantes :</strong> réutilisez-les si votre module peut en ouvrir plus de 32 à la fois.</li>
+<li><strong>Lecture d'un fichier CSV du portail :</strong> votre module doit retirer toutes les apostrophes ajoutées, pas seulement celle du début. Le guide des modules donne la règle.</li>
+<li><strong>Changement d'écran :</strong> n'appelez pas <code>history.pushState</code> vous-même. Le portail ajoute l'étape.</li>
+<li><strong>Panneau d'une fiche :</strong> <code>labels.closeKey</code> devient facultatif et déprécié.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. La structure de la base ne change pas.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>Il reste des constats de l'audit interne, de gravité moyenne ou faible, à traiter dans une prochaine version.</li>
+<li>Si le serveur s'arrête pendant la copie de la base (mise à jour ou restauration), elle peut rester fermée aux connexions. Le guide de dépannage donne la commande qui la rouvre.</li>
+<li>Un onglet s'affiche même si vous n'avez pas le droit de lire cet écran. C'est alors le module qui refuse l'accès.</li>
+<li>L'API des modules reste en bêta (1.0.0-beta.1).</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avis de sécurité : un module malveillant pouvait rendre le portail indisponible, et d&#x27;autres défauts (ATRIANE)</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<p><a href="#en" lang="en">English</a></p>
+<h1>Avis de sécurité : un module malveillant pouvait rendre le portail indisponible, et d'autres défauts</h1>
+<ul>
+<li><strong>Publié le :</strong> 1er janvier 2027</li>
+<li><strong>Gravité :</strong> moyenne, score CVSS 4.0 de 6,8 pour le défaut le plus grave (<code>CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:L</code>)</li>
+<li><strong>Versions touchées :</strong> toutes, jusqu'à la 1.3.2</li>
+<li><strong>Version corrigée :</strong> 1.3.3</li>
+<li><strong>Identifiant CVE :</strong> aucun</li>
+<li><strong>Découverte :</strong> par le projet lui-même, lors de son audit interne</li>
+</ul>
+<h2>Êtes-vous concerné ?</h2>
+<p>Oui, si vous utilisez une version plus ancienne que la 1.3.3. Les défauts liés aux modules demandent un module malveillant, piraté ou en panne. Les autres peuvent se produire sans module. Nous n'avons connaissance d'aucune attaque.</p>
+<h2>Les défauts</h2>
+<ul>
+<li><strong>Passerelle de sortie :</strong> un module autorisé à sortir pouvait épuiser la mémoire du serveur, ou prendre toutes les connexions sortantes. C'est le défaut le plus grave.</li>
+<li><strong>Sauvegarde, restauration et mise à jour :</strong> un module pouvait les bloquer ou les faire échouer.</li>
+<li><strong>Accès après une restauration :</strong> des sessions et des jetons d'API retirés depuis la sauvegarde redevenaient valables.</li>
+<li><strong>Dossier des sauvegardes :</strong> pendant une sauvegarde, ou après une opération interrompue, il pouvait contenir des données non chiffrées.</li>
+<li><strong>Rôle propriétaire :</strong> dans des cas précis, un administrateur pouvait obtenir ce rôle sans l'accord d'un propriétaire.</li>
+<li><strong>Journal d'audit :</strong> une action pouvait manquer au journal si la personne coupait sa connexion.</li>
+<li><strong>Fichiers CSV :</strong> la protection contre les formules était incomplète pour un tableur qui sépare les colonnes par des points-virgules ou des tabulations.</li>
+</ul>
+<h2>Que faire</h2>
+<p>Installez la version 1.3.3 :</p>
+<ul>
+<li><strong>Depuis la 0.11.0 ou une version plus récente :</strong> Administration, « Mise à jour ».</li>
+<li><strong>Depuis la 0.10.0 :</strong> suivez le guide de mise à jour, le clic seul ne suffit pas.</li>
+<li><strong>Avant la 0.10.0 :</strong> réinstallez le portail.</li>
+</ul>
+<p>Faites ensuite ces trois vérifications :</p>
+<ul>
+<li><strong>Propriétaires :</strong> dans Administration, vérifiez que chaque compte propriétaire est attendu.</li>
+<li><strong>Si vous avez déjà restauré une sauvegarde :</strong> révoquez les jetons d'API inutiles, et revoyez les comptes et les rôles.</li>
+<li><strong>Copies externes de <code>backups/</code> :</strong> supprimez-y les fichiers et dossiers dont le nom commence par un point. Si une personne non autorisée a pu les lire, renouvelez la clé maître comme l'explique le guide d'installation, puis les mots de passe et les secrets concernés.</li>
+</ul>
+<p><strong>En attendant,</strong> n'installez que des modules dont vous connaissez l'éditeur, et ne copiez pas <code>backups/</code> pendant une sauvegarde.</p>
+<hr>
+<div id="en" lang="en">
+<h1>Security advisory: a malicious module could make the portal unavailable, and other flaws</h1>
+<ul>
+<li><strong>Published on:</strong> 1 January 2027</li>
+<li><strong>Severity:</strong> medium, CVSS 4.0 score of 6.8 for the most serious flaw (<code>CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:L</code>)</li>
+<li><strong>Affected versions:</strong> all, up to 1.3.2</li>
+<li><strong>Fixed version:</strong> 1.3.3</li>
+<li><strong>CVE identifier:</strong> none</li>
+<li><strong>Found by:</strong> the project itself, during its internal audit</li>
+</ul>
+<h2>Are you affected?</h2>
+<p>Yes, if you use a version older than 1.3.3. The flaws related to modules require a malicious, compromised or failing module. The others can occur without any module. We know of no attack.</p>
+<h2>The flaws</h2>
+<ul>
+<li><strong>Egress gateway:</strong> a module allowed to go out could use up the memory of the server, or take all the outgoing connections. This is the most serious flaw.</li>
+<li><strong>Backup, restore and upgrade:</strong> a module could block them or make them fail.</li>
+<li><strong>Accesses after a restore:</strong> sessions and API tokens withdrawn since the backup became valid again.</li>
+<li><strong>Backup directory:</strong> during a backup, or after an interrupted operation, it could contain data that was not encrypted.</li>
+<li><strong>Owner role:</strong> in specific cases, an administrator could get this role without the agreement of an owner.</li>
+<li><strong>Audit log:</strong> an action could be missing from the log if the person cut their connection.</li>
+<li><strong>CSV files:</strong> the protection against formulas was incomplete for a spreadsheet that separates columns with semicolons or tabs.</li>
+</ul>
+<h2>What to do</h2>
+<p>Install version 1.3.3:</p>
+<ul>
+<li><strong>From 0.11.0 or later:</strong> Administration, "Update".</li>
+<li><strong>From 0.10.0:</strong> follow the upgrade guide, one click is not enough.</li>
+<li><strong>Before 0.10.0:</strong> reinstall the portal.</li>
+</ul>
+<p>Then make these three checks:</p>
+<ul>
+<li><strong>Owners:</strong> in Administration, check that each owner account is expected.</li>
+<li><strong>If you have already restored a backup:</strong> revoke the API tokens you do not need, and review the accounts and the roles.</li>
+<li><strong>External copies of <code>backups/</code>:</strong> delete there the files and directories whose name starts with a dot. If an unauthorised person could read them, renew the master key as the installation guide explains, then the passwords and secrets concerned.</li>
+</ul>
+<p><strong>Until then,</strong> install only modules whose publisher you know, and do not copy <code>backups/</code> during a backup.</p>
+</div>
+</body>
+</html>

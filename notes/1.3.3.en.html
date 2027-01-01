@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.3</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.3</h1>
+<p>This version fixes the most important medium-severity flaws of the internal security audit. Install it as soon as possible. <strong>Three changes need your attention:</strong> the API tokens after a restore, the outgoing connections of the modules, and the CSV files of the Inventory.</p>
+<h2>Before you install</h2>
+<ul>
+<li><strong>After a restore, the API tokens are to be created again.</strong> Every session is closed and every API token is revoked. The scripts that use a token stop until you create a new one. The same goes after <code>atriane upgrade -restore-copy</code>. A normal upgrade touches neither the sessions nor the tokens.</li>
+<li><strong>A module has 32 outgoing connections at most at the same time.</strong> Beyond that, the connection is refused with code 503, and the egress gateway writes it in its logs.</li>
+<li><strong>If you use the Inventory:</strong> install the portal 1.3.3, then the Inventory 1.0 as soon as it is available. <strong>Between the two, do not import any CSV file again:</strong> the Inventory 0.1.1 would offer to add apostrophes to your records.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li><strong>Security update:</strong> the severity is medium. Read the <a href="https://updates.plenideo.com/security/1.3.3.html">security advisory</a>.</li>
+<li><strong>Owner role:</strong> only an owner can make another owner, in every case.</li>
+<li><strong>Audit log:</strong> an action already done is recorded even if the person cuts their connection.</li>
+<li><strong>Egress gateway:</strong> a module can no longer take all the memory or all the connections.</li>
+<li><strong>CSV files:</strong> the protection against formulas also covers a spreadsheet that separates columns with semicolons or tabs.</li>
+<li><strong>Versions:</strong> Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Backup, restore and upgrade</h2>
+<ul>
+<li><strong>Accesses to review after a restore:</strong> the command shows a <code>REVIEW</code> line for each account, role, password or key that differs from the database replaced. It does not change them: reviewing them is up to you. On a rebuilt server it has nothing to compare with, and asks you to review everything.</li>
+<li><strong>Locked table:</strong> a backup waits 60 seconds at most, then stops and names the table and the module that holds it.</li>
+<li><strong>Module that keeps reconnecting:</strong> it no longer makes an upgrade or a restore fail.</li>
+<li><strong><code>backups/</code> directory:</strong> it never contains the database in clear any more, even during a backup.</li>
+<li><strong>Your current backups</strong> remain valid.</li>
+</ul>
+<h2>What you will see</h2>
+<ul>
+<li><strong>Second owner, or auditor:</strong> the person logs in a first time, then you give them the role. The screen explains it.</li>
+<li><strong>Back button, in a module:</strong> one click is enough to return to the previous screen.</li>
+<li><strong>Panel of a record, in a module:</strong> "Full page" and the cross look like buttons. The Escape key closes the open menu first, then the record.</li>
+<li><strong>CSV file opened in a spreadsheet:</strong> in a note of several lines, <code>- disk changed</code> is shown as <code>'- disk changed</code>. The apostrophe keeps the spreadsheet from reading a formula there.</li>
+</ul>
+<p>The Back button and the panel are fixed in a module when its publisher builds it again with the 1.3.3 kit.</p>
+<h2>For module authors</h2>
+<ul>
+<li><strong>Outgoing connections:</strong> reuse them if your module can open more than 32 at a time.</li>
+<li><strong>Reading a CSV file of the portal:</strong> your module must remove every apostrophe added, not only the first one. The module guide gives the rule.</li>
+<li><strong>Change of screen:</strong> do not call <code>history.pushState</code> yourself. The portal adds the step.</li>
+<li><strong>Panel of a record:</strong> <code>labels.closeKey</code> becomes optional and deprecated.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. The structure of the database does not change.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>Some findings of the internal audit, of medium or low severity, are still to be handled in a future version.</li>
+<li>If the server stops while the database is being copied (upgrade or restore), it may stay closed to connections. The troubleshooting guide gives the command that opens it again.</li>
+<li>A tab is shown even if you do not have the right to read that screen. The module then refuses access itself.</li>
+<li>The module API stays in beta (1.0.0-beta.1).</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>
