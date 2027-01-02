@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "serial": 10,
-  "issued": "2027-01-01T21:18:55Z",
+  "serial": 11,
+  "issued": "2027-01-02T14:19:59Z",
   "versions": [
     {
       "version": "0.9.0",
@@ -95,6 +95,17 @@
       "notes": {
         "fr": "https://updates.plenideo.com/notes/1.3.3.fr.html",
         "en": "https://updates.plenideo.com/notes/1.3.3.en.html"
+      }
+    },
+    {
+      "version": "1.3.4",
+      "date": "2027-01-02T14:19:59Z",
+      "sums": "sha256:8473ac2167755b87cd3aa0d7cd2bb3996a0f41d4e194c30cf83d8ebb7ce2b103",
+      "postgresMajor": 19,
+      "security": true,
+      "notes": {
+        "fr": "https://updates.plenideo.com/notes/1.3.4.fr.html",
+        "en": "https://updates.plenideo.com/notes/1.3.4.en.html"
       }
     }
   ]
