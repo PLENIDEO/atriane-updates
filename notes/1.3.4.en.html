@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.4</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.4</h1>
+<p>This version goes on fixing the flaws found by the internal security audit. Install it as soon as possible. <strong>Three changes need your attention:</strong> the limits of each module, the removal of a module, and one-time passwords.</p>
+<h2>Before you install</h2>
+<ul>
+<li><strong>Each module has limits per minute:</strong> 240 reads of its secrets and 300 connections to the outside. A person can send 30 requests from one module to another. Beyond that, the portal answers 429, and the module must try again later.</li>
+<li><strong>A one-time password given by a server command expires after 7 days.</strong> This covers the first owner and the break-glass account, before their first sign-in. The command gives a new one. The passwords already given do not change.</li>
+<li><strong>No module needs to be built again.</strong> Your sessions and API tokens remain valid after the upgrade.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li><strong>Security update:</strong> the severity is medium. Read the <a href="https://updates.plenideo.com/security/1.3.4.html">security advisory</a>.</li>
+<li><strong>Sign-in:</strong> changing your password or your code application also stops the sign-ins started elsewhere.</li>
+<li><strong>Wrong codes:</strong> those entered at sign-in no longer block a person who is already signed in.</li>
+<li><strong>API tokens:</strong> a request without a well-formed token is still refused, but is no longer written to the audit log.</li>
+<li><strong>Sessions:</strong> the list shows the last address of each session, even if it only makes automatic reads.</li>
+<li><strong>Modules:</strong> a failing module no longer delays the events of the others, unless four modules fail at the same time.</li>
+<li><strong>Versions:</strong> Go 1.27.5, Caddy 2.11.9 and PostgreSQL 19.0 do not change.</li>
+<li><strong>Project key:</strong> unchanged since 0.10.0, SHA-256 fingerprint <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Modules, backup and restore</h2>
+<ul>
+<li><strong>Permanent removal of a module:</strong> it succeeds even if a copy of the database exists, and also erases what the module kept outside its own space. The copies and the backups keep its data: the backup guide tells how to erase a copy.</li>
+<li><strong>Restore without a module:</strong> if the data of a module cannot be loaded, <code>atriane restore -without-module ID</code> restores everything else. The module is then uninstalled, without its data.</li>
+<li><strong>Installation refused:</strong> if a former installation of the same module left rights that would open its new data, the screen says so. The Troubleshooting page of the guide gives the command that removes them.</li>
+<li><strong>Update of a module:</strong> if a table is locked, it stops after 10 seconds and names the table.</li>
+<li><strong>After the renewal of the master key:</strong> the command and the guide tell which secrets to replace if a copy of the database may have leaked.</li>
+</ul>
+<h2>What you will see</h2>
+<ul>
+<li><strong>Sign-out:</strong> if the portal does not confirm it, a window says so and offers to try again.</li>
+<li><strong>Shared workstation:</strong> when another person signs in with the same browser, the other tabs start again from the home page. What was not saved there is lost.</li>
+<li><strong>Permissions of a module:</strong> if another administrator changed them in the meantime, your save is refused. The screen shows the current state and keeps your changes.</li>
+<li><strong>Update of a module:</strong> the screen also shows the permissions granted to other roles than before.</li>
+</ul>
+<h2>For module authors</h2>
+<ul>
+<li><strong>Request to another module:</strong> call <code>atriane.emitIntent</code> as soon as the person clicks. After a few seconds, the portal answers <code>refused</code>.</li>
+<li><strong>Answer 429:</strong> wait before you try again.</li>
+<li><strong>Manifest:</strong> its YAML aliases count as if they were written out in the limit of 128 KiB.</li>
+</ul>
+<h2>Upgrade</h2>
+<p>Administration, "Update". The owner starts the upgrade with their verification code. The portal is down for a few minutes. The structure of the database changes: two migrations, run automatically. If the upgrade fails, the portal returns to the previous version by itself.</p>
+<p>The server must be able to reach <code>github.com</code> and <code>*.githubusercontent.com</code>, directly or through the company proxy.</p>
+<h2>Known limits</h2>
+<ul>
+<li>Some findings of the internal audit, of medium or low severity, are still to be handled in a future version.</li>
+<li>If you return to a copy of the database made before the removal of a module, it is shown as enabled but does not work: uninstall it, then install it again.</li>
+<li>The permanent removal of a module may remove a view or a link that another module had created on its data.</li>
+<li>The module API stays in beta (1.0.0-beta.1).</li>
+<li>The Caddy image contains a library, go-jose v3, with four known flaws and no fix. Our configuration does not use the code concerned. The risk is accepted until 9 February 2027 (ADR-0159).</li>
+<li>The screen reader test and hands-on trials by users are still to be done.</li>
+</ul>
+</body>
+</html>

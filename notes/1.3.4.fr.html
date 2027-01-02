@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATRIANE 1.3.4</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem}code{overflow-wrap:anywhere}hr{margin:3rem 0}</style>
+</head>
+<body>
+<h1>ATRIANE 1.3.4</h1>
+<p>Cette version continue de corriger les défauts trouvés par l'audit de sécurité interne. Installez-la dès que possible. <strong>Trois changements demandent votre attention :</strong> les limites par module, la suppression d'un module, et les mots de passe à usage unique.</p>
+<h2>À savoir avant d'installer</h2>
+<ul>
+<li><strong>Chaque module a des limites par minute :</strong> 240 lectures de ses secrets et 300 connexions vers l'extérieur. Une personne peut envoyer 30 demandes d'un module à un autre. Au-delà, le portail répond 429, et le module doit réessayer plus tard.</li>
+<li><strong>Un mot de passe à usage unique donné par une commande du serveur expire au bout de 7 jours.</strong> Cela concerne le premier propriétaire et le compte brise-glace, avant leur première connexion. La commande en redonne un. Les mots de passe déjà donnés ne changent pas.</li>
+<li><strong>Aucun module n'est à reconstruire.</strong> Vos sessions et vos jetons d'API restent valables après la mise à jour.</li>
+</ul>
+<h2>Sécurité</h2>
+<ul>
+<li><strong>Mise à jour de sécurité :</strong> la gravité est moyenne. Lisez l'<a href="https://updates.plenideo.com/security/1.3.4.html">avis de sécurité</a>.</li>
+<li><strong>Connexion :</strong> changer son mot de passe ou son application de codes arrête aussi les connexions commencées ailleurs.</li>
+<li><strong>Codes faux :</strong> ceux saisis à la connexion ne bloquent plus une personne déjà connectée.</li>
+<li><strong>Jetons d'API :</strong> une requête sans jeton bien formé est toujours refusée, mais n'est plus inscrite au journal d'audit.</li>
+<li><strong>Sessions :</strong> la liste montre la dernière adresse de chaque session, même si elle ne fait que des lectures automatiques.</li>
+<li><strong>Modules :</strong> un module en panne ne retarde plus les événements des autres, sauf si quatre modules sont en panne en même temps.</li>
+<li><strong>Versions :</strong> Go 1.27.5, Caddy 2.11.9 et PostgreSQL 19.0 ne changent pas.</li>
+<li><strong>Clé du projet :</strong> inchangée depuis la 0.10.0, empreinte SHA-256 <code>fe23755e20b7df314d0c1e54b7a21a09feeebd7093017d191287b90118064f71</code>.</li>
+</ul>
+<h2>Modules, sauvegarde et restauration</h2>
+<ul>
+<li><strong>Suppression définitive d'un module :</strong> elle aboutit même si une copie de la base existe, et efface aussi ce que le module gardait hors de son espace. Les copies et les sauvegardes gardent ses données : le guide de sauvegarde dit comment effacer une copie.</li>
+<li><strong>Restauration sans un module :</strong> si les données d'un module ne se rechargent pas, <code>atriane restore -without-module ID</code> restaure tout le reste. Le module est alors désinstallé, sans ses données.</li>
+<li><strong>Installation refusée :</strong> si une ancienne installation du même module a laissé des droits qui ouvriraient ses nouvelles données, l'écran le dit. La page Dépannage du guide donne la commande qui les retire.</li>
+<li><strong>Mise à jour d'un module :</strong> si une table est verrouillée, elle s'arrête au bout de 10 secondes et nomme la table.</li>
+<li><strong>Après le renouvellement de la clé maître :</strong> la commande et le guide disent quels secrets remplacer si une copie de la base a pu fuir.</li>
+</ul>
+<h2>Ce que vous verrez</h2>
+<ul>
+<li><strong>Déconnexion :</strong> si le portail ne la confirme pas, une fenêtre le dit et propose de réessayer.</li>
+<li><strong>Poste partagé :</strong> quand une autre personne se connecte dans le même navigateur, les autres onglets repartent de l'accueil. Ce qui n'y était pas enregistré est perdu.</li>
+<li><strong>Permissions d'un module :</strong> si un autre administrateur les a changées entre-temps, votre enregistrement est refusé. L'écran montre l'état actuel et garde vos modifications.</li>
+<li><strong>Mise à jour d'un module :</strong> l'écran montre aussi les permissions accordées à d'autres rôles qu'avant.</li>
+</ul>
+<h2>Pour les auteurs de modules</h2>
+<ul>
+<li><strong>Demande à un autre module :</strong> appelez <code>atriane.emitIntent</code> dès le clic de la personne. Après quelques secondes, le portail répond <code>refused</code>.</li>
+<li><strong>Réponse 429 :</strong> attendez avant de réessayer.</li>
+<li><strong>Manifeste :</strong> ses alias YAML comptent comme s'ils étaient recopiés dans la limite de 128 Kio.</li>
+</ul>
+<h2>Mettre à jour</h2>
+<p>Administration, « Mise à jour ». Le propriétaire lance la mise à jour avec son code de vérification. Le portail est coupé quelques minutes. La structure de la base change : deux migrations, faites automatiquement. En cas d'échec, le portail revient seul à la version précédente.</p>
+<p>Le serveur doit pouvoir joindre <code>github.com</code> et <code>*.githubusercontent.com</code>, directement ou par le proxy de l'entreprise.</p>
+<h2>Limites connues</h2>
+<ul>
+<li>Il reste des constats de l'audit interne, de gravité moyenne ou faible, à traiter dans une prochaine version.</li>
+<li>Si vous revenez à une copie de la base faite avant la suppression d'un module, il s'affiche activé mais ne fonctionne pas : désinstallez-le, puis réinstallez-le.</li>
+<li>Supprimer définitivement un module peut retirer une vue ou un lien qu'un autre module avait créé sur ses données.</li>
+<li>L'API des modules reste en bêta (1.0.0-beta.1).</li>
+<li>L'image de Caddy contient une bibliothèque, go-jose v3, qui a quatre failles connues sans correctif. Notre configuration n'utilise pas le code concerné. Le risque est accepté jusqu'au 9 février 2027 (ADR-0159).</li>
+<li>L'essai avec un lecteur d'écran et la prise en main par des utilisateurs restent à faire.</li>
+</ul>
+</body>
+</html>
