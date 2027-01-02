@@ -1,0 +1,34 @@
+{
+  "context": "atriane-module-catalog-v1",
+  "schema": 1,
+  "serial": 1,
+  "issued": "2027-01-02T20:02:38Z",
+  "expires": "2027-04-02T20:02:38Z",
+  "modules": [
+    {
+      "id": "io.atriane.inventory",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2027-01-02T20:02:38Z",
+          "notes": {
+            "fr": "Première version publiée au Catalogue. Le plan d'un site s'ouvre sur toute la largeur, et une baie s'affiche à côté du plan. Un fichier CSV exporté puis réimporté sans modification revient à l'identique.",
+            "en": "First version published in the Catalog. The plan of a site opens at full width, and a rack is shown beside the plan. A CSV file exported then imported again without any change comes back identical."
+          },
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "package": {
+            "sha256": "sha256:6fbb92703c6a98d46285cd3bc5abc37727f7431e0a6ee1e1092e30897647340f",
+            "size": 33324544
+          },
+          "manifest": {
+            "sha256": "sha256:96bb2ad7ce85bbe7ca2ca75d036146c4ffa61e03c837fe761b6fcd48b9747541",
+            "yaml": "# Manifest of the module io.atriane.inventory (contracts/manifest, docs: contracts/manifest/README.md).\n# What it asks for, and why: docs/cadrage.md, sections 5 and 6. No network\n# egress, no secret, no exchange with another module.\nmanifestVersion: 1\nid: io.atriane.inventory\nversion: 1.0.0\npublisher:\n  name: \"ATRIANE\"\n  # The root key of the modules, deploy/module-root.pub of the socle\n  # (ADR-0131). How to check it: docs/publier.md.\n  signingKey: sha256:630ec7272a1ea18f4e2d14232dfc3341b0a3a66b7545649c9a1f67adf26696a5\ncoreApi: \">=1.0 <2.0\"\ntype: ui+backend\nname:\n  fr: \"Inventaire\"\n  en: \"Inventory\"\ndescription:\n  fr: \"Serveurs, machines virtuelles, équipements réseau et logiciels : où ils sont, qui s'en occupe, ce qui y tourne.\"\n  en: \"Servers, virtual machines, network equipment and software: where they are, who looks after them, what runs on them.\"\n# The same list as in backend/api.go (a test compares them).\nscopes:\n  - name: inventory:read\n    description: { fr: \"Consulter, rechercher et exporter l'inventaire, lire l'historique\", en: \"View, search and export the inventory, read the history\" }\n  - name: inventory:write\n    description: { fr: \"Ajouter et modifier des équipements, des emplacements et des logiciels\", en: \"Add and change equipment, locations and software\" }\n  - name: inventory:delete\n    description: { fr: \"Supprimer définitivement, fusionner des logiciels en double\", en: \"Delete for good, merge duplicate software\" }\n  - name: inventory:import\n    description: { fr: \"Importer un fichier CSV\", en: \"Import a CSV file\" }\n  - name: inventory:admin\n    description: { fr: \"Régler le module\", en: \"Configure the module\" }\nroles:\n  admin: [inventory:read, inventory:write, inventory:delete, inventory:import, inventory:admin]\n  user: [inventory:read, inventory:write]\n  viewer: [inventory:read]\nmessages:\n  events: { publishes: [], subscribes: [] }\n  intents: { emits: [], handles: [] }\n  requests: { calls: [], serves: [] }\n# To choose and show the person in charge of an equipment.\ncoreScopes: [core:users:read, core:users:search]\nresources:\n  database: true\n  volume: false\n  # Measured with 2,000 equipment of 20 software each: an import takes up to\n  # 77 MiB. With 100 millicores, a slower server could take longer than the\n  # 30 s that the portal waits.\n  cpuMillicores: 500\n  memoryMiB: 256\nnetwork:\n  egress: []\nsecrets: []\nui:\n  navigation:\n    - id: equipment\n      label: { fr: Équipements, en: Equipment }\n      path: /\n    - id: software\n      label: { fr: Logiciels, en: Software }\n      path: /software\n    - id: places\n      label: { fr: Sites et baies, en: Sites and racks }\n      path: /places\n  icon: server\npersonalData:\n  - category: identification\n    purpose:\n      fr: \"Responsable de chaque équipement, et nom de l'auteur de chaque modification dans l'historique. L'historique d'une fiche supprimée est gardé un an. Vues enregistrées par chaque personne, pour elle seule.\"\n      en: \"Person in charge of each equipment, and name of the author of each change in the history. The history of a deleted record is kept for one year. Views saved by each person, for themselves only.\"\n"
+          }
+        }
+      ]
+    }
+  ]
+}
